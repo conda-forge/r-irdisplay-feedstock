@@ -1,21 +1,24 @@
-{% set version = "1.1" %}
+schema_version: 1
+
+context:
+  version: "1.1"
 
 package:
   name: r-irdisplay
-  version: {{ version }}
+  version: ${{ version }}
 
 source:
-  fn: r-irdisplay-{{ version }}.tar.gz
-  url: https://github.com/IRkernel/IRdisplay/archive/{{ version }}.tar.gz
+  url: https://github.com/IRkernel/IRdisplay/archive/${{ version }}.tar.gz
   sha256: 6ea9ae9f836143d42d19d5b7fc351371a09f465d230a36ce2781e46040e7040d
 
 build:
+  number: 5
   noarch: generic
-  number: 4
   script: R CMD INSTALL --build .
-  rpaths:
-    - lib/R/lib/
-    - lib/
+  dynamic_linking:
+    rpaths:
+      - lib/R/lib/
+      - lib/
 
 requirements:
   host:
@@ -25,15 +28,15 @@ requirements:
     - r-base
     - r-repr
 
-test:
-  commands:
-    - R -e "library('IRdisplay')"
+tests:
+  - script:
+      - R -e "library('IRdisplay')"
 
 about:
-  home: https://github.com/IRkernel/IRdisplay/
   license: MIT
   license_file: LICENSE
   summary: An interface to the rich display capabilities of 'Jupyter' front-ends (e.g. 'Jupyter Notebook'). Designed to be used from a running 'IRkernel'.
+  homepage: https://github.com/IRkernel/IRdisplay/
 
 extra:
   recipe-maintainers:
