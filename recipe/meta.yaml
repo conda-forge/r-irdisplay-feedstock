@@ -2,7 +2,7 @@
 
 package:
   name: r-irdisplay
-  version: {{ version }}
+  version: "{{ version }}"
 
 source:
   fn: r-irdisplay-{{ version }}.tar.gz
